@@ -8,8 +8,14 @@ df = pd.DataFrame({
     "modalita": [
         "Online", "Presenza", "Online",
         "Presenza", "Online", "Presenza",
-        "Online", "Presenza", "Online"
+        "Online", "Presenza", "Ibrido"
     ]
 })
 
-print(df)
+sn.scatterplot(data=df, x="ore_studio", y="voto", hue="modalita", style="modalita")
+
+plt.title("Relazione tra ore di studio e voto")
+plt.xlabel("Ore di studio")
+plt.ylabel("Voto esame")
+
+plt.show()
