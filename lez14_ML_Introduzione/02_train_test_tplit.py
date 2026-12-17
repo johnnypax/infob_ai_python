@@ -4,6 +4,7 @@ import pandas as pd
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
 
 DATI = Path(__file__).parent / "dati" / "case.csv"
 df = pd.read_csv(DATI)
@@ -68,3 +69,18 @@ albero_decisione.fit(X_train, y_train)
 
 print("Voto dato al test")
 valuta("Albero senza limiti", y_test, albero_decisione.predict(X_test))
+
+print("+"*30)
+
+albero_decisione_tre = DecisionTreeRegressor(max_depth=3, random_state=42)
+albero_decisione_tre.fit(X_train, y_train)
+
+valuta("Albero a tre livelli", y_test, albero_decisione_tre.predict(X_test))
+
+print("+"*30)
+
+lineare = LinearRegression()
+lineare.fit(X_train, y_train)
+
+valuta("Regressore lineare", y_test, lineare.predict(X_test))
+
